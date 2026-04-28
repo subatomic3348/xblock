@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deep Focus Shield</title>
+    <style>
+      body {
+        margin: 0;
+        width: 340px;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        color: #e5ecff;
+        background: linear-gradient(180deg, #101a38, #0a0f21);
+      }
+      .wrap { padding: 14px; }
+      h1 { font-size: 16px; margin: 0 0 10px; }
+      .card { background: #15234a; border: 1px solid #2a3d74; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+      .row { display: flex; gap: 8px; margin-top: 8px; }
+      input, button {
+        border-radius: 8px; border: 1px solid #30457d; padding: 9px; font-size: 13px;
+      }
+      input { background: #0b1532; color: #fff; width: 100%; }
+      button { background: #5b8cff; border: 0; color: #fff; cursor: pointer; }
+      button.ghost { background: #2a3f73; }
+      .muted { color: #b3c0ea; font-size: 12px; }
+      label { font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Deep Focus Shield</h1>
+
+      <div class="card">
+        <label><input id="focusToggle" type="checkbox" /> Focus mode enabled</label>
+        <div class="row">
+          <input id="taskInput" placeholder="What are you focusing on?" />
+        </div>
+        <div class="row">
+          <input id="durationInput" type="number" min="5" value="60" placeholder="Minutes" />
+          <button id="startTaskBtn">Start Task</button>
+        </div>
+        <div class="row">
+          <button id="stopTaskBtn" class="ghost">Stop Session</button>
+        </div>
+        <div class="muted" id="sessionSummary"></div>
+      </div>
+
+      <button id="openOptionsBtn" class="ghost" style="width:100%;">Open Settings</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

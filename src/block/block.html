@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blocked - Deep Focus Shield</title>
+    <link rel="stylesheet" href="block.css" />
+  </head>
+  <body>
+    <main>
+      <h1>🚫 Deep Focus Shield blocked this site</h1>
+      <p id="targetInfo"></p>
+      <p>To continue, complete the deliberate unlock ritual below.</p>
+
+      <section class="card">
+        <h2>Step 1: Wait cooldown</h2>
+        <p>Remaining: <strong id="cooldownLabel">01:00</strong></p>
+      </section>
+
+      <section class="card">
+        <h2>Step 2: Math Challenge (8 in a row)</h2>
+        <p id="mathQuestion"></p>
+        <input id="mathInput" type="number" placeholder="Answer" />
+        <button id="submitMathBtn">Submit</button>
+        <p id="mathProgress"></p>
+      </section>
+
+      <section class="card">
+        <h2>Step 3: Intentional reflection typing</h2>
+        <p>Type this exactly:</p>
+        <blockquote id="typingTarget"></blockquote>
+        <textarea id="typingInput" rows="3"></textarea>
+        <p id="typingStatus"></p>
+      </section>
+
+      <button id="unlockBtn" disabled>Unlock for 10 min</button>
+      <button id="goBackBtn">Go back</button>
+    </main>
+
+    <script src="block.js"></script>
+  </body>
+</html>

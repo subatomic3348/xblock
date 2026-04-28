@@ -1,0 +1,20 @@
+#dfs-overlay {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2147483647;
+  width: 320px;
+  background: linear-gradient(180deg, #0b173b, #0a122d);
+  color: #f8fbff;
+  border: 1px solid #294080;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  padding: 12px;
+  font-size: 13px;
+}
+#dfs-overlay .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+#dfs-overlay .tag { font-size: 11px; color: #9cc2ff; letter-spacing: .2px; }
+#dfs-overlay .time { font-size: 19px; font-weight: 700; margin: 4px 0; }
+#dfs-overlay .task { font-size: 14px; margin: 6px 0; }
+#dfs-overlay .muted { opacity: .82; font-size: 12px; }
