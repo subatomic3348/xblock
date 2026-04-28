@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blocked - Deep Focus Shield</title>
+    <link rel="stylesheet" href="block.css" />
+  </head>
+  <body>
+    <main>
+      <h1>🚫 This site is blocked</h1>
+      <p id="targetInfo"></p>
+      <p>To unlock, finish all required friction tasks below.</p>
+
+      <section class="card">
+        <h2>Step 1: Math Challenge (5 correct in a row)</h2>
+        <p id="mathQuestion"></p>
+        <input id="mathInput" type="number" placeholder="Answer" />
+        <button id="submitMathBtn">Submit</button>
+        <p id="mathProgress"></p>
+      </section>
+
+      <section class="card">
+        <h2>Step 2: Intentional typing test</h2>
+        <p>Type this exactly:</p>
+        <blockquote id="typingTarget"></blockquote>
+        <textarea id="typingInput" rows="3"></textarea>
+        <p id="typingStatus"></p>
+      </section>
+
+      <button id="unlockBtn" disabled>Unlock for 10 min</button>
+      <button id="goBackBtn">Go back</button>
+    </main>
+
+    <script src="block.js"></script>
+  </body>
+</html>

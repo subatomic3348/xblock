@@ -1,0 +1,17 @@
+#dfs-overlay {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2147483647;
+  width: 280px;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  font-family: Arial, sans-serif;
+  padding: 10px;
+  font-size: 13px;
+}
+#dfs-overlay h4 { margin: 0 0 6px; font-size: 13px; color: #93c5fd; }
+#dfs-overlay .time { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
+#dfs-overlay .label { opacity: .8; font-size: 12px; }

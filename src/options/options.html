@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deep Focus Shield - Settings</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 12px; }
+      h1 { margin-bottom: 4px; }
+      .panel { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 12px 0; }
+      ul { padding-left: 18px; }
+      li { margin: 6px 0; }
+      input { padding: 8px; width: 70%; }
+      button { padding: 8px 10px; margin-left: 6px; }
+      .row { display: flex; align-items: center; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Deep Focus Shield</h1>
+    <p class="muted">Configure blocked websites and focus task list.</p>
+
+    <section class="panel">
+      <h2>Blocked websites</h2>
+      <div class="row">
+        <input id="siteInput" placeholder="example.com" />
+        <button id="addSiteBtn">Add</button>
+      </div>
+      <ul id="blockedList"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>To-do list</h2>
+      <div class="row">
+        <input id="todoInput" placeholder="New focus task" />
+        <button id="addTodoBtn">Add</button>
+      </div>
+      <ul id="todoList"></ul>
+    </section>
+
+    <script src="options.js"></script>
+  </body>
+</html>
