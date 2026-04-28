@@ -7,12 +7,17 @@
   </head>
   <body>
     <main>
-      <h1>🚫 This site is blocked</h1>
+      <h1>🚫 Deep Focus Shield blocked this site</h1>
       <p id="targetInfo"></p>
-      <p>To unlock, finish all required friction tasks below.</p>
+      <p>To continue, complete the deliberate unlock ritual below.</p>
 
       <section class="card">
-        <h2>Step 1: Math Challenge (5 correct in a row)</h2>
+        <h2>Step 1: Wait cooldown</h2>
+        <p>Remaining: <strong id="cooldownLabel">01:00</strong></p>
+      </section>
+
+      <section class="card">
+        <h2>Step 2: Math Challenge (8 in a row)</h2>
         <p id="mathQuestion"></p>
         <input id="mathInput" type="number" placeholder="Answer" />
         <button id="submitMathBtn">Submit</button>
@@ -20,7 +25,7 @@
       </section>
 
       <section class="card">
-        <h2>Step 2: Intentional typing test</h2>
+        <h2>Step 3: Intentional reflection typing</h2>
         <p>Type this exactly:</p>
         <blockquote id="typingTarget"></blockquote>
         <textarea id="typingInput" rows="3"></textarea>

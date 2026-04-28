@@ -1,11 +1,11 @@
 let overlay = null;
 
-function formatDuration(ms) {
-  const totalSec = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(totalSec / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
-  const seconds = totalSec % 60;
-  return [hours, minutes, seconds].map((n) => String(n).padStart(2, "0")).join(":");
+function formatHMS(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
 async function fetchState() {
@@ -29,20 +29,30 @@ function removeOverlay() {
 
 async function render() {
   const state = await fetchState();
-  if (!state.focusMode) {
+  const hasTask = !!state.activeTask;
+  const shouldShow = state.focusMode || hasTask;
+
+  if (!shouldShow) {
     removeOverlay();
     return;
   }
 
   const node = ensureOverlay();
-  const startedAt = state.focusStartedAt || Date.now();
-  const elapsed = Date.now() - startedAt;
+  const now = Date.now();
+  const startedAt = state.focusStartedAt || now;
+  const elapsed = now - startedAt;
+  const remaining = state.focusEndsAt ? state.focusEndsAt - now : 0;
+  const remainingLabel = state.focusEndsAt ? formatHMS(remaining) : "Not set";
 
   node.innerHTML = `
-    <h4>Focus Mode Active</h4>
-    <div class="time">${formatDuration(elapsed)}</div>
-    <div class="label">Current task</div>
-    <div>${state.activeTask || "No active task set"}</div>
+    <div class="head">
+      <strong>Focus HUD</strong>
+      <span class="tag">Always on across tabs</span>
+    </div>
+    <div class="task">${state.activeTask || "No active task set"}</div>
+    <div class="muted">Remaining</div>
+    <div class="time">${remainingLabel}</div>
+    <div class="muted">Elapsed: ${formatHMS(elapsed)}</div>
   `;
 }
 

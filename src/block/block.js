@@ -1,9 +1,12 @@
-const phrase = "I choose long-term goals over short-term distraction.";
+const phrase = "I accept this delay because my long-term focus matters more than instant distraction.";
 
 const state = {
   mathStreak: 0,
   mathDone: false,
   typingDone: false,
+  cooldownDone: false,
+  startedAt: Date.now(),
+  cooldownMs: 60000,
   currentQuestion: null,
   host: null,
   target: null
@@ -11,15 +14,22 @@ const state = {
 
 function nextQuestion() {
   const a = Math.floor(Math.random() * 90) + 10;
-  const b = Math.floor(Math.random() * 90) + 10;
-  const c = Math.floor(Math.random() * 10) + 1;
+  const b = Math.floor(Math.random() * 15) + 5;
+  const c = Math.floor(Math.random() * 20) + 1;
   const answer = a * b - c;
   return { text: `${a} × ${b} - ${c} = ?`, answer };
 }
 
+function formatRemaining(ms) {
+  const t = Math.max(0, Math.floor(ms / 1000));
+  const m = String(Math.floor(t / 60)).padStart(2, "0");
+  const s = String(t % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
 function updateUnlockState() {
   const unlockBtn = document.getElementById("unlockBtn");
-  unlockBtn.disabled = !(state.mathDone && state.typingDone);
+  unlockBtn.disabled = !(state.mathDone && state.typingDone && state.cooldownDone);
 }
 
 function setupMath() {
@@ -43,8 +53,8 @@ function init() {
     const progress = document.getElementById("mathProgress");
     if (value === state.currentQuestion.answer) {
       state.mathStreak += 1;
-      progress.textContent = `Correct. Streak ${state.mathStreak}/5`;
-      if (state.mathStreak >= 5) {
+      progress.textContent = `Correct. Streak ${state.mathStreak}/8`;
+      if (state.mathStreak >= 8) {
         state.mathDone = true;
         progress.textContent = "Math challenge complete.";
       }
@@ -61,10 +71,10 @@ function init() {
     const status = document.getElementById("typingStatus");
     if (e.target.value.trim() === phrase) {
       state.typingDone = true;
-      status.textContent = "Typing challenge complete.";
+      status.textContent = "Reflection typing complete.";
     } else {
       state.typingDone = false;
-      status.textContent = "Keep typing exactly as shown.";
+      status.textContent = "Type exactly as shown.";
     }
     updateUnlockState();
   });
@@ -79,6 +89,13 @@ function init() {
   document.getElementById("goBackBtn").addEventListener("click", () => {
     history.back();
   });
+
+  setInterval(() => {
+    const remaining = state.cooldownMs - (Date.now() - state.startedAt);
+    state.cooldownDone = remaining <= 0;
+    document.getElementById("cooldownLabel").textContent = formatRemaining(remaining);
+    updateUnlockState();
+  }, 500);
 }
 
 init();

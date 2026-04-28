@@ -4,6 +4,7 @@ const DEFAULTS = {
   unlockState: {},
   activeTask: null,
   focusStartedAt: null,
+  focusEndsAt: null,
   todos: []
 };
 

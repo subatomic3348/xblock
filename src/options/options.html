@@ -4,38 +4,124 @@
     <meta charset="UTF-8" />
     <title>Deep Focus Shield - Settings</title>
     <style>
-      body { font-family: Arial, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 12px; }
-      h1 { margin-bottom: 4px; }
-      .panel { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 12px 0; }
-      ul { padding-left: 18px; }
-      li { margin: 6px 0; }
-      input { padding: 8px; width: 70%; }
-      button { padding: 8px 10px; margin-left: 6px; }
-      .row { display: flex; align-items: center; }
-      .muted { color: #666; }
+      :root {
+        --bg: #0b1020;
+        --surface: #111a33;
+        --surface-2: #172445;
+        --text: #e5ecff;
+        --muted: #9ca9d3;
+        --primary: #5b8cff;
+        --danger: #ff6b6b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        background: radial-gradient(circle at top, #12204d, #0b1020 55%);
+        color: var(--text);
+      }
+      .wrap { max-width: 920px; margin: 24px auto; padding: 0 16px 24px; }
+      .title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .title h1 { margin: 0; font-size: 28px; }
+      .subtitle { color: var(--muted); margin: 6px 0 16px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .panel {
+        background: linear-gradient(180deg, var(--surface), var(--surface-2));
+        border: 1px solid #24335f;
+        border-radius: 16px;
+        padding: 14px;
+      }
+      h2 { margin: 0 0 10px; font-size: 18px; }
+      .row { display: flex; gap: 8px; }
+      input, button {
+        border-radius: 10px; border: 1px solid #2d4073; padding: 10px 12px;
+        font-size: 14px;
+      }
+      input { background: #0d1530; color: var(--text); flex: 1; }
+      button { background: var(--primary); color: #fff; cursor: pointer; border: 0; }
+      button.ghost { background: #22345f; }
+      button.danger { background: var(--danger); }
+      ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+      li {
+        background: #0f1a37;
+        border: 1px solid #23345f;
+        border-radius: 12px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .item-actions { display: flex; gap: 6px; }
+      .small { color: var(--muted); font-size: 12px; margin-top: 4px; }
+      #challengeModal {
+        position: fixed; inset: 0; background: rgba(2, 8, 23, .78);
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      #challengeCard {
+        width: min(640px, 100%);
+        background: #111a33;
+        border: 1px solid #2b3f77;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .timer { font-weight: bold; color: #fbbf24; }
+      textarea { width: 100%; min-height: 90px; background: #0d1530; color: var(--text); border: 1px solid #2d4073; border-radius: 10px; padding: 10px; }
+      @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
-    <h1>Deep Focus Shield</h1>
-    <p class="muted">Configure blocked websites and focus task list.</p>
-
-    <section class="panel">
-      <h2>Blocked websites</h2>
-      <div class="row">
-        <input id="siteInput" placeholder="example.com" />
-        <button id="addSiteBtn">Add</button>
+    <div class="wrap">
+      <div class="title">
+        <h1>Deep Focus Shield</h1>
       </div>
-      <ul id="blockedList"></ul>
-    </section>
+      <p class="subtitle">Modern focus blocker with friction-heavy unlock and persistent cross-tab task HUD.</p>
 
-    <section class="panel">
-      <h2>To-do list</h2>
-      <div class="row">
-        <input id="todoInput" placeholder="New focus task" />
-        <button id="addTodoBtn">Add</button>
+      <div class="grid">
+        <section class="panel">
+          <h2>Blocked websites</h2>
+          <div class="row">
+            <input id="siteInput" placeholder="example.com" />
+            <button id="addSiteBtn">Add</button>
+          </div>
+          <div class="small">Removing a site requires a long challenge (timer + puzzles).</div>
+          <ul id="blockedList"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>To-do list</h2>
+          <div class="row">
+            <input id="todoInput" placeholder="New focus task" />
+            <button id="addTodoBtn">Add</button>
+          </div>
+          <div class="small">"Start" launches this task across all tabs with countdown.</div>
+          <ul id="todoList"></ul>
+        </section>
       </div>
-      <ul id="todoList"></ul>
-    </section>
+    </div>
+
+    <div id="challengeModal">
+      <div id="challengeCard">
+        <h2>High Friction Removal Challenge</h2>
+        <p>To remove this blocked site, complete all steps. Remaining cooldown: <span class="timer" id="cooldownTimer">02:00</span></p>
+        <ol>
+          <li id="step1">Wait until cooldown reaches 00:00.</li>
+          <li id="step2">Solve 10 math questions in a row: <strong id="mathQuestion"></strong></li>
+          <li id="step3">Type the reflection paragraph exactly:</li>
+        </ol>
+        <blockquote id="reflectionText"></blockquote>
+        <textarea id="reflectionInput" placeholder="Type exact reflection text here..."></textarea>
+        <p id="challengeStatus" class="small"></p>
+        <div class="row">
+          <button id="submitMathBtn" class="ghost">Submit Math</button>
+          <input id="mathInput" type="number" placeholder="Math answer" />
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button id="confirmRemoveBtn" class="danger" disabled>Confirm Remove Site</button>
+          <button id="cancelChallengeBtn" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
 
     <script src="options.js"></script>
   </body>

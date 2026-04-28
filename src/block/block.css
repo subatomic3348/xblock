@@ -1,6 +1,6 @@
 body {
-  font-family: Arial, sans-serif;
-  background: #0b1020;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: radial-gradient(circle at top, #172554, #0b1020 58%);
   color: #f8fafc;
   margin: 0;
   min-height: 100vh;
@@ -8,12 +8,13 @@ body {
   place-items: center;
 }
 main {
-  width: min(740px, 92vw);
+  width: min(760px, 92vw);
   padding: 18px;
 }
 .card {
-  background: #111827;
-  border-radius: 10px;
+  background: linear-gradient(180deg, #111827, #0f172a);
+  border: 1px solid #24324e;
+  border-radius: 12px;
   padding: 12px;
   margin: 10px 0;
 }
@@ -22,9 +23,9 @@ input, textarea, button {
   box-sizing: border-box;
   margin-top: 6px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid #334155;
 }
-button { cursor: pointer; background: #1d4ed8; color: white; border: 0; }
+button { cursor: pointer; background: #2563eb; color: white; border: 0; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 blockquote { margin: 6px 0; padding: 8px; background: #1f2937; border-left: 3px solid #3b82f6; }
